@@ -1,12 +1,13 @@
 import { motion } from "framer-motion";
 import { GraduationCap, Award, Globe, Building2, Calendar, Pin } from "lucide-react";
 import { useAchievements } from "../../context/AchievementContext";
+import { useLanguage } from "../../i18n/LanguageContext";
 import "./Education.css";
 
 
 
 // Card component matching reference `$f` exactly, using custom CSS
-function EducationCard({ item }: { item: any }) {
+function EducationCard({ item, locale }: { item: any; locale: string }) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -65,7 +66,7 @@ function EducationCard({ item }: { item: any }) {
               <Calendar size={12} />
               <span>
                 {item.date 
-                  ? new Date(item.date).toLocaleDateString('id-ID', { month: 'long', year: 'numeric' }) 
+                  ? new Date(item.date).toLocaleDateString(locale, { month: 'long', year: 'numeric' }) 
                   : item.period}
               </span>
             </div>
@@ -84,7 +85,7 @@ function EducationCard({ item }: { item: any }) {
 }
 
 // Timeline item matching reference `ep`, using custom CSS
-function TimelineItem({ item, index }: { item: any; index: number }) {
+function TimelineItem({ item, index, locale }: { item: any; index: number; locale: string }) {
   const isEven = index % 2 === 0;
   
   return (
@@ -105,7 +106,7 @@ function TimelineItem({ item, index }: { item: any; index: number }) {
         whileInView={{ opacity: 1, x: 0 }}
         className="edu-timeline-content"
       >
-        <EducationCard item={item} />
+        <EducationCard item={item} locale={locale} />
       </motion.div>
     </div>
   );
@@ -113,6 +114,8 @@ function TimelineItem({ item, index }: { item: any; index: number }) {
 
 export default function Education() {
   const { achievements, loading } = useAchievements();
+  const { t, lang } = useLanguage();
+  const locale = lang === "id" ? "id-ID" : "en-US";
 
   const parsedItems = achievements.map(ach => {
     try {
@@ -138,8 +141,8 @@ export default function Education() {
           className="edu-header"
         >
           <h2 className="edu-title">
-            Education <span className="edu-title-brand">&</span><br />
-            <span className="edu-title-sub">Certifications</span>
+            {t("edu.title1")} <span className="edu-title-brand">&</span><br />
+            <span className="edu-title-sub">{t("edu.title2")}</span>
           </h2>
           <div className="edu-divider" />
         </motion.div>
@@ -149,7 +152,7 @@ export default function Education() {
           <div className="edu-group-header">
             <GraduationCap size={24} />
             <h4 className="edu-group-title">
-              Academic Path
+              {t("edu.academic")}
             </h4>
           </div>
           <div className="edu-timeline">
@@ -157,12 +160,12 @@ export default function Education() {
             <div className="edu-timeline-line" />
             
             {academics.map((item, i) => (
-              <TimelineItem key={item.id || i} item={item} index={i} />
+              <TimelineItem key={item.id || i} item={item} index={i} locale={locale} />
             ))}
 
             {academics.length === 0 && !loading && (
               <div className="edu-empty" style={{ margin: "40px 0" }}>
-                No academic history found.
+                {t("edu.emptyAcademic")}
               </div>
             )}
           </div>
@@ -173,23 +176,23 @@ export default function Education() {
           <div className="edu-group-header">
             <Award size={24} />
             <h4 className="edu-group-title">
-              Certificates
+              {t("edu.certificates")}
             </h4>
           </div>
           
           {loading ? (
             <div style={{ display: 'flex', justifyContent: 'center', padding: '80px', color: 'var(--color-brand)' }}>
-              Loading...
+              {t("edu.loading")}
             </div>
           ) : (
             <div className="edu-grid">
               {certificates.map((item, i) => (
-                <EducationCard key={item.id || i} item={item} />
+                <EducationCard key={item.id || i} item={item} locale={locale} />
               ))}
               
               {certificates.length === 0 && (
                 <div className="edu-empty">
-                  No certifications found.
+                  {t("edu.emptyCerts")}
                 </div>
               )}
             </div>

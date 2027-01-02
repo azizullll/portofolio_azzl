@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import "./Navbar.css";
 import { useAchievements } from "../../context/AchievementContext";
+import { useLanguage } from "../../i18n/LanguageContext";
 
 interface NavbarProps {
   currentSection: number | "locked";
@@ -20,6 +21,7 @@ interface NavbarProps {
 
 export default function Navbar({ currentSection, onNavigate }: NavbarProps) {
   const [hoveredId, setHoveredId] = useState<string | null>(null);
+  const { t } = useLanguage();
 
   const { achievements } = useAchievements();
   const existingHero = achievements.find(a => {
@@ -29,13 +31,13 @@ export default function Navbar({ currentSection, onNavigate }: NavbarProps) {
   const cvUrl = parsedHero.cvUrl || null;
 
   const NAV_ITEMS = [
-    { name: "Home", icon: Home, id: "home", index: 0 },
-    { name: "Tools", icon: Wrench, id: "tools", index: 1 },
-    { name: "Education", icon: GraduationCap, id: "edu", index: 2 },
-    { name: "Projects", icon: Layers, id: "projects", index: 3 },
-    { name: "Reels", icon: Film, id: "reels", index: 4 },
-    { name: "Contact", icon: Mail, id: "contact", index: 5 },
-    { name: cvUrl ? "My CV" : "CV (Locked)", icon: cvUrl ? FileText : Lock, id: "cv", index: cvUrl ? "cv" : "locked" },
+    { name: t("nav.home"), icon: Home, id: "home", index: 0 },
+    { name: t("nav.tools"), icon: Wrench, id: "tools", index: 1 },
+    { name: t("nav.education"), icon: GraduationCap, id: "edu", index: 2 },
+    { name: t("nav.projects"), icon: Layers, id: "projects", index: 3 },
+    { name: t("nav.reels"), icon: Film, id: "reels", index: 4 },
+    { name: t("nav.contact"), icon: Mail, id: "contact", index: 5 },
+    { name: cvUrl ? t("nav.cv") : t("nav.cvLocked"), icon: cvUrl ? FileText : Lock, id: "cv", index: cvUrl ? "cv" : "locked" },
   ];
 
   const handleNav = (index: number | string) => {

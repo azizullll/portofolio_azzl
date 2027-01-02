@@ -7,6 +7,7 @@ import {
   useAnimationControls,
   type PanInfo,
 } from "framer-motion";
+import { useLanguage } from "../../i18n/LanguageContext";
 import "./LanyardCard.css";
 
 interface LanyardCardProps {
@@ -29,6 +30,7 @@ export default function LanyardCard({
   name = "Ahmad Azizul Amin",
   onSecretAccess,
 }: LanyardCardProps) {
+  const { t } = useLanguage();
   const [isDragging, setIsDragging] = useState(false);
   const [hasInteracted, setHasInteracted] = useState(false);
   const [flipped, setFlipped] = useState(false);
@@ -370,7 +372,7 @@ export default function LanyardCard({
 
             <div className="idc-back-top">
               <div className="idc-scan">
-                <span className="idc-scan-title">SCAN HERE</span>
+                <span className="idc-scan-title">{t("lanyard.scan")}</span>
                 <span className="idc-scan-stripes" aria-hidden="true" />
               </div>
               <div className="idc-school">
@@ -390,7 +392,7 @@ export default function LanyardCard({
 
             <div className="idc-back-main">
               <div className="idc-qr-panel">
-                <span className="idc-qr-heading">CONNECT WITH ME</span>
+                <span className="idc-qr-heading">{t("lanyard.connect")}</span>
                 <span className="idc-qr-sub">— EMAIL —</span>
                 <img
                   className="idc-qr"
@@ -410,7 +412,7 @@ export default function LanyardCard({
 
             <div className="idc-back-nameplate">
               <strong>{upperName}</strong>
-              <span>— Informatics Engineering Student —</span>
+              <span>{t("lanyard.student")}</span>
             </div>
             <div className="idc-back-ornament" aria-hidden="true" />
           </div>
@@ -420,9 +422,9 @@ export default function LanyardCard({
 
       {/* Interaction hint */}
       <div className="lanyard-hint">
-        <span>↻ Click to flip</span>
+        <span>↻ {t("lanyard.flip")}</span>
         <span className="lanyard-hint-dot">•</span>
-        <span>Drag to swing</span>
+        <span>{t("lanyard.swing")}</span>
       </div>
     </div>
   );

@@ -11,6 +11,8 @@ import Reels from "./components/Reels/Reels";
 import { ProjectProvider } from "./context/ProjectContext";
 import { AchievementProvider } from "./context/AchievementContext";
 import AdminPanel from "./components/Admin/Admin";
+import { LanguageProvider, useLanguage } from "./i18n/LanguageContext";
+import LanguageToggle from "./components/LanguageToggle/LanguageToggle";
 
 /* ── SVG Dot Pattern Background ── */
 function DotPattern({ className }: { className?: string }) {
@@ -68,13 +70,13 @@ function SectionTransition({ sectionName }: { sectionName: string }) {
 
 /* ── Sections Config ── */
 const SECTIONS = [
-  { id: "home", name: "HOME" },
-  { id: "tools", name: "TOOLS" },
-  { id: "edu", name: "EDUCATION" },
-  { id: "projects", name: "PROJECTS" },
-  { id: "reels", name: "REELS" },
-  { id: "contact", name: "CONTACT" },
-];
+  { id: "home", nameKey: "sec.home" },
+  { id: "tools", nameKey: "sec.tools" },
+  { id: "edu", nameKey: "sec.education" },
+  { id: "projects", nameKey: "sec.projects" },
+  { id: "reels", nameKey: "sec.reels" },
+  { id: "contact", nameKey: "sec.contact" },
+] as const;
 
 
 
@@ -95,7 +97,8 @@ const letterVariants = {
 
 
 
-function App() {
+function AppInner() {
+  const { t } = useLanguage();
   const [phase, setPhase] = useState<"loading" | "hero" | "main">("loading");
   const [currentSection, setCurrentSection] = useState<number | "locked">(0);
   const [isTransitioning, setIsTransitioning] = useState(false);
@@ -215,6 +218,11 @@ function App() {
             )}
           </AnimatePresence>
 
+          {/* Language toggle — top right */}
+          <AnimatePresence>
+            {phase === "main" && <LanguageToggle />}
+          </AnimatePresence>
+
           {/* Intro Loader */}
           <AnimatePresence mode="sync">
             {(phase === "loading" || phase === "hero") && (
@@ -230,7 +238,7 @@ function App() {
                 <AnimatePresence mode="wait">
                   {phase === "loading" ? (
                     <motion.div className="intro-letters" key="welcome">
-                      {"Welcome".split("").map((char, i) => (
+                      {t("intro.welcome").split("").map((char, i) => (
                         <motion.span
                           key={i}
                           custom={i}
@@ -246,7 +254,7 @@ function App() {
                     </motion.div>
                   ) : (
                     <motion.div className="intro-letters intro-letters-sm" key="portfolio-title">
-                      {"To My Portofolio".split("").map((char, i) => (
+                      {t("intro.toPortfolio").split("").map((char, i) => (
                         <motion.span
                           key={i}
                           custom={i}
@@ -269,7 +277,7 @@ function App() {
           {/* Section Transition Overlay */}
           <AnimatePresence>
             {isTransitioning && currentSection !== "locked" && (
-              <SectionTransition sectionName={SECTIONS[currentSection as number]?.name} key={currentSection as number} />
+              <SectionTransition sectionName={t(SECTIONS[currentSection as number]?.nameKey ?? "sec.home")} key={currentSection as number} />
             )}
           </AnimatePresence>
 
@@ -308,6 +316,14 @@ function App() {
         </div>
       </AchievementProvider>
     </ProjectProvider>
+  );
+}
+
+function App() {
+  return (
+    <LanguageProvider>
+      <AppInner />
+    </LanguageProvider>
   );
 }
 

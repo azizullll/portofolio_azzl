@@ -8,6 +8,7 @@ import {
 import { Play, ChevronLeft, ChevronRight, X, Film, User, Calendar } from "lucide-react";
 import { useProjects } from "../../context/ProjectContext";
 import type { ProjectData } from "../../context/ProjectContext";
+import { useLanguage } from "../../i18n/LanguageContext";
 import "./Reels.css";
 
 /** Extract YouTube video ID from various URL formats */
@@ -20,6 +21,7 @@ function getYoutubeId(url: string): string | null {
 
 export default function Reels() {
   const { projects } = useProjects();
+  const { t } = useLanguage();
 
   // Filter only projects with youtube URLs
   const videoProjects = projects.filter(
@@ -200,7 +202,7 @@ export default function Reels() {
           <div className="reels-empty-icon">
             <Film />
           </div>
-          <span className="reels-empty-text">No video projects yet</span>
+          <span className="reels-empty-text">{t("reels.empty")}</span>
         </div>
       </section>
     );
@@ -223,9 +225,9 @@ export default function Reels() {
         transition={{ duration: 0.7, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
       >
         <h2 className="reels-title">
-          Video <span className="reels-title-highlight">Showcase</span>
+          {t("reels.title1")} <span className="reels-title-highlight">{t("reels.title2")}</span>
         </h2>
-        <p className="reels-subtitle">Swipe to explore project demos & walkthroughs</p>
+        <p className="reels-subtitle">{t("reels.subtitle")}</p>
         <motion.div
           className="reels-divider"
           initial={{ width: 0 }}

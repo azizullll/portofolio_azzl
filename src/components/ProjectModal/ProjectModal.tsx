@@ -1,6 +1,7 @@
 import { useEffect, useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import type { ProjectData } from "../../context/ProjectContext";
+import { useLanguage } from "../../i18n/LanguageContext";
 import "./ProjectModal.css";
 import Plyr from "plyr";
 import "plyr/dist/plyr.css";
@@ -43,6 +44,7 @@ function PlyrPlayer({ youtubeId }: { youtubeId: string }) {
 }
 
 export default function ProjectModal({ project, onClose }: ProjectModalProps) {
+  const { t } = useLanguage();
   // Lock body scroll when modal is open
   useEffect(() => {
     if (project) {
@@ -201,7 +203,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
             {/* Description */}
             {project.description && (
               <div className="modal-section">
-                <h3>Description</h3>
+                <h3>{t("modal.description")}</h3>
                 <p>{project.description}</p>
               </div>
             )}
@@ -209,7 +211,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
             {/* Main Features */}
             {project.features && project.features.length > 0 && (
               <div className="modal-section">
-                <h3>Main Feature :</h3>
+                <h3>{t("modal.features")}</h3>
                 <ol className="modal-list">
                   {project.features.map((f, i) => (
                     <li key={i}>{f}</li>
@@ -221,7 +223,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
             {/* Developed By */}
             {project.developedBy && project.developedBy.length > 0 && (
               <div className="modal-section">
-                <h3>Developed by :</h3>
+                <h3>{t("modal.developedBy")}</h3>
                 <ol className="modal-list">
                   {project.developedBy.map((d, i) => (
                     <li key={i}>{d}</li>
@@ -233,7 +235,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
             {/* Partners */}
             {project.partners && project.partners.length > 0 && (
               <div className="modal-section">
-                <h3>Partners :</h3>
+                <h3>{t("modal.partners")}</h3>
                 <div className="modal-partners">
                   {project.partners.map((partner, i) => (
                     <div key={i} className="modal-partner-card">
@@ -250,7 +252,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
             {/* Close button bottom */}
             <div className="modal-footer">
               <button className="modal-btn" onClick={onClose}>
-                Close
+                {t("modal.close")}
               </button>
             </div>
           </motion.div>

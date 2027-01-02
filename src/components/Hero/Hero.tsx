@@ -1,6 +1,7 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useState, useEffect } from "react";
 import { useAchievements } from "../../context/AchievementContext";
+import { useLanguage } from "../../i18n/LanguageContext";
 import LanyardCard from "../LanyardCard/LanyardCard";
 import "./Hero.css";
 
@@ -12,7 +13,7 @@ const AnimatedBio = ({ text }: { text: string }) => {
         if (word === "\n") return <br key={i} />;
         
         // Highlight specific keywords similar to the reference
-        const isHighlight = word.includes("Engineering") || word.includes("Informatics") || word.includes("Information") || word.includes("Politeknik") || word.includes("IoT") || word.includes("capital");
+        const isHighlight = word.includes("Engineering") || word.includes("Informatics") || word.includes("Information") || word.includes("Informatika") || word.includes("Politeknik") || word.includes("IoT") || word.includes("capital") || word.includes("modal");
         return (
           <motion.span
             key={i}
@@ -31,6 +32,7 @@ const AnimatedBio = ({ text }: { text: string }) => {
 
 export default function Hero({ onSecretAccess }: { onSecretAccess?: () => void }) {
   const { achievements } = useAchievements();
+  const { t } = useLanguage();
   
   const existingHero = achievements.find(a => {
     try { return JSON.parse(a.text).type === "hero_profile"; } catch { return false; }
@@ -39,14 +41,14 @@ export default function Hero({ onSecretAccess }: { onSecretAccess?: () => void }
   const profile = existingHero ? JSON.parse(existingHero.text) : {};
   const name = profile.name || "Ahmad Azizul Amin";
   const roles = profile.roles && profile.roles.length > 0 ? profile.roles : [
-    "Informatics Engineering Student",
-    "IoT Enthusiast",
-    "Mobile & Web Developer",
-    "Capital Market Learner",
-    "Public Speaker",
-    "Photographer"
+    t("hero.role1"),
+    t("hero.role2"),
+    t("hero.role3"),
+    t("hero.role4"),
+    t("hero.role5"),
+    t("hero.role6")
   ];
-  const bio = profile.bio || `First-semester student in the Advanced Standing (Alih Jenjang) Program for Informatics Engineering, Department of Information Technology, Politeknik Negeri Jember.\n\nPassionate about capital markets, information technology, IoT, mobile and web application development, public speaking, and photography.`;
+  const bio = profile.bio || t("hero.bio");
   const image = existingHero?.image || "/foto-azizul.jpeg";
 
   const [roleIndex, setRoleIndex] = useState(0);

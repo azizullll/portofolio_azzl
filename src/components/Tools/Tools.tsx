@@ -1,10 +1,13 @@
 import { motion } from "framer-motion";
+import type { ReactNode } from "react";
 import { Code, Layout, Server, PenTool, Wrench, Cpu } from "lucide-react";
+import { useLanguage } from "../../i18n/LanguageContext";
+import type { TranslationKey } from "../../i18n/translations";
 import "./Tools.css";
 
-const TOOLS_DATA = [
+const TOOLS_DATA: { titleKey: TranslationKey; icon: ReactNode; tools: { name: string; icon: string; color: string }[] }[] = [
   {
-    title: "Programming Languages",
+    titleKey: "tools.catLang",
     icon: <Code size={24} />,
     tools: [
       { name: "JavaScript", icon: "https://cdn.simpleicons.org/javascript/F7DF1E", color: "#F7DF1E" },
@@ -15,7 +18,7 @@ const TOOLS_DATA = [
     ]
   },
   {
-    title: "Web & Mobile Development",
+    titleKey: "tools.catWeb",
     icon: <Layout size={24} />,
     tools: [
       { name: "React", icon: "https://cdn.simpleicons.org/react/61DAFB", color: "#61DAFB" },
@@ -26,7 +29,7 @@ const TOOLS_DATA = [
     ]
   },
   {
-    title: "Backend & Database",
+    titleKey: "tools.catBackend",
     icon: <Server size={24} />,
     tools: [
       { name: "Node.js", icon: "https://cdn.simpleicons.org/nodedotjs/339933", color: "#339933" },
@@ -38,7 +41,7 @@ const TOOLS_DATA = [
     ]
   },
   {
-    title: "IoT & Hardware",
+    titleKey: "tools.catIoT",
     icon: <Cpu size={24} />,
     tools: [
       { name: "Arduino", icon: "https://cdn.simpleicons.org/arduino/00979D", color: "#00979D" },
@@ -46,7 +49,7 @@ const TOOLS_DATA = [
     ]
   },
   {
-    title: "Design, Photography & Productivity",
+    titleKey: "tools.catDesign",
     icon: <PenTool size={24} />,
     tools: [
       { name: "Figma", icon: "https://cdn.simpleicons.org/figma/F24E1E", color: "#F24E1E" },
@@ -55,7 +58,7 @@ const TOOLS_DATA = [
     ]
   },
   {
-    title: "Tools & Environment",
+    titleKey: "tools.catEnv",
     icon: <Wrench size={24} />,
     tools: [
       { name: "Git", icon: "https://cdn.simpleicons.org/git/F05032", color: "#F05032" },
@@ -68,6 +71,7 @@ const TOOLS_DATA = [
 ];
 
 export default function Tools() {
+  const { t } = useLanguage();
   return (
     <section className="tools-section">
       <div className="tools-container">
@@ -79,8 +83,8 @@ export default function Tools() {
           className="tools-header"
         >
           <h2 className="tools-title">
-            Tools <span className="tools-title-brand">&</span><br />
-            <span className="tools-title-sub">Technology</span>
+            {t("tools.title1")} <span className="tools-title-brand">&</span><br />
+            <span className="tools-title-sub">{t("tools.title2")}</span>
           </h2>
           <div className="tools-divider" />
         </motion.div>
@@ -89,7 +93,7 @@ export default function Tools() {
         <div style={{ display: 'flex', flexDirection: 'column', gap: '80px' }}>
           {TOOLS_DATA.map((category) => (
             <motion.div
-              key={category.title}
+              key={category.titleKey}
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, amount: 0.1 }}
@@ -101,7 +105,7 @@ export default function Tools() {
             >
               <div className="tools-group-header">
                 {category.icon}
-                <h4 className="tools-group-title">{category.title}</h4>
+                <h4 className="tools-group-title">{t(category.titleKey)}</h4>
               </div>
               
               <div className="tools-grid">

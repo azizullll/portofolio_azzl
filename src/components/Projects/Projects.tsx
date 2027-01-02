@@ -6,6 +6,7 @@ import {
 } from "framer-motion";
 import { useProjects } from "../../context/ProjectContext";
 import type { ProjectData } from "../../context/ProjectContext";
+import { useLanguage } from "../../i18n/LanguageContext";
 import ProjectModal from "../ProjectModal/ProjectModal";
 import "./Projects.css";
 
@@ -29,19 +30,20 @@ const TECH_ICONS = [
 
 export default function Projects() {
   const { projects } = useProjects();
+  const { t } = useLanguage();
   const cardsRef = useRef<HTMLDivElement>(null);
   const inView = useInView(cardsRef, { once: true, margin: "-50px" });
   const [selectedProject, setSelectedProject] = useState<ProjectData | null>(null);
-  const [filter, setFilter] = useState<string>("All");
+  const [filter, setFilter] = useState<string>("__all__");
 
   // Exclude video projects — they only appear in Reels
   const nonVideoProjects = projects.filter(p => !p.youtubeUrl);
 
-  const allCategories = nonVideoProjects.flatMap(p => p.category ? p.category.split(',').map(c => c.trim()) : ["Other"]);
-  const categories = ["All", ...Array.from(new Set(allCategories))];
+  const allCategories = nonVideoProjects.flatMap(p => p.category ? p.category.split(',').map(c => c.trim()) : ["__other__"]);
+  const categories = ["__all__", ...Array.from(new Set(allCategories))];
   const filteredProjects = nonVideoProjects.filter(p => {
-    if (filter === "All") return true;
-    const cats = p.category ? p.category.split(',').map(c => c.trim()) : ["Other"];
+    if (filter === "__all__") return true;
+    const cats = p.category ? p.category.split(',').map(c => c.trim()) : ["__other__"];
     return cats.includes(filter);
   });
 
@@ -62,7 +64,7 @@ export default function Projects() {
           transition={{ duration: 0.6 }}
         >
           <h2 className="portfolio-title">
-            Featured <span className="portfolio-title-highlight">Projects</span>
+            {t("proj.title1")} <span className="portfolio-title-highlight">{t("proj.title2")}</span>
           </h2>
           <motion.div
             className="portfolio-divider"
@@ -79,7 +81,7 @@ export default function Projects() {
                 className={`portfolio-filter-btn ${filter === cat ? 'active' : ''}`}
                 onClick={() => setFilter(cat)}
               >
-                {cat}
+                {cat === "__all__" ? t("proj.all") : cat === "__other__" ? t("proj.other") : cat}
               </button>
             ))}
           </div>
@@ -128,7 +130,7 @@ export default function Projects() {
 
                 {/* Hover overlay */}
                 <div className="portfolio-card-overlay">
-                  <span className="overlay-text">View Project</span>
+                  <span className="overlay-text">{t("proj.view")}</span>
                 </div>
               </div>
 

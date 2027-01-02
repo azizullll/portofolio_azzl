@@ -2,6 +2,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { FocusEvent, PointerEvent } from "react";
 import { motion } from "framer-motion";
 import { FileText, Zap } from "lucide-react";
+import { useLanguage } from "../../i18n/LanguageContext";
+import RichText from "../../i18n/RichText";
 import "./HomeIntro.css";
 
 interface HomeIntroProps {
@@ -27,6 +29,7 @@ const STRENGTH_EASE_IN = 0.26;
 const STRENGTH_EASE_OUT = 0.2;
 
 export default function HomeIntro({ onContact }: HomeIntroProps) {
+  const { t } = useLanguage();
   const photoWrapRef = useRef<HTMLDivElement>(null);
   const targetRef = useRef({ x: 0, y: 0, active: false });
   const currentRef = useRef({ x: 0, y: 0, strength: 0, radius: 150 });
@@ -181,7 +184,7 @@ export default function HomeIntro({ onContact }: HomeIntroProps) {
   };
 
   return (
-    <section className="home-intro" id="home-intro" aria-label="About Ahmad Azizul Amin">
+    <section className="home-intro" id="home-intro" aria-label={t("home.ariaSection")}>
       {/* Topographic contour lines */}
       <svg
         className="home-intro-contours"
@@ -207,7 +210,7 @@ export default function HomeIntro({ onContact }: HomeIntroProps) {
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
         >
-          <p className="home-intro-hi">Hi, I'm</p>
+          <p className="home-intro-hi">{t("home.hi")}</p>
           <h2 className="home-intro-name">
             <span className="home-intro-name-white">Ahmad</span>
             <span className="home-intro-name-dim">Azizul Amin</span>
@@ -218,7 +221,7 @@ export default function HomeIntro({ onContact }: HomeIntroProps) {
             onClick={onContact}
           >
             <FileText size={18} strokeWidth={2.2} />
-            <span>Contact Me</span>
+            <span>{t("home.contactBtn")}</span>
           </button>
         </motion.div>
 
@@ -243,7 +246,7 @@ export default function HomeIntro({ onContact }: HomeIntroProps) {
             onBlur={deactivate}
             tabIndex={0}
             role="img"
-            aria-label="Ahmad Azizul Amin. Arahkan kursor atau sentuh foto untuk melihat transformasi Ben 10."
+            aria-label={t("home.ariaPhoto")}
           >
             {/* Neon energy aura (behind the photo) */}
             <span className="home-intro-aura" aria-hidden="true" />
@@ -282,16 +285,16 @@ export default function HomeIntro({ onContact }: HomeIntroProps) {
               {isActive ? (
                 <>
                   <Zap size={12} strokeWidth={2.6} className="home-intro-hint-bolt" />
-                  <span>Transformasi Aktif</span>
+                  <span>{t("home.hintActive")}</span>
                 </>
               ) : (
                 <>
                   <span className="home-intro-hint-dot" />
                   <span className="home-intro-hint-label home-intro-hint-label-hover">
-                    Hover untuk Transformasi
+                    {t("home.hintHover")}
                   </span>
                   <span className="home-intro-hint-label home-intro-hint-label-touch">
-                    Tahan untuk Transformasi
+                    {t("home.hintTouch")}
                   </span>
                 </>
               )}
@@ -308,19 +311,10 @@ export default function HomeIntro({ onContact }: HomeIntroProps) {
           transition={{ duration: 0.7, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
         >
           <p>
-            I'm an <strong>Informatics Engineering student</strong> at Politeknik
-            Negeri Jember with a strong interest in web and mobile development,
-            IoT, and capital markets. I enjoy combining code, design, and
-            creativity to build digital solutions that are not only functional,
-            but also intuitive, responsive, and meaningful.
+            <RichText text={t("home.para1")} />
           </p>
           <p>
-            Through internships at PT Trans Retail Indonesia and{" "}
-            <strong>PT PLN Nusantara Power Gresik</strong>, I gained hands-on
-            experience in web and app development, troubleshooting, network
-            maintenance, database administration, and data center operations. I
-            also led the HRD Division at HIMANIKA, coordinating 50+ members and
-            strengthening my communication, teamwork, and leadership skills.
+            <RichText text={t("home.para2")} />
           </p>
         </motion.div>
       </div>

@@ -1,0 +1,65 @@
+/* ===== Language Toggle — top-right pill, matches bottom navbar glass style ===== */
+.lang-toggle {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background-color: rgba(20, 21, 22, 0.5);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  box-shadow:
+    0 25px 50px -12px rgba(0, 0, 0, 0.25),
+    0 0 20px rgba(16, 185, 129, 0.1);
+}
+
+.lang-toggle-btn {
+  position: relative;
+  padding: 5px 11px;
+  border: none;
+  border-radius: 9999px;
+  background: transparent;
+  cursor: pointer;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.5);
+  transition: color 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lang-toggle-btn:hover {
+  color: var(--color-brand);
+}
+
+.lang-toggle-btn.active {
+  color: var(--color-brand);
+}
+
+.lang-toggle-active-bg {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background-color: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+}
+
+.lang-toggle-label {
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 768px) {
+  .lang-toggle {
+    top: 16px;
+    right: 16px;
+  }
+}
